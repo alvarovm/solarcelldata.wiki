@@ -66,7 +66,6 @@ This representation cannot provide information about distances or angles among a
 
 You can visualize the aspirine's SMILES in the follow link: [https://cactus.nci.nih.gov/chemical/structure/CC(=O)Oc1ccccc1C(O)=O/image](https://cactus.nci.nih.gov/chemical/structure/CC(=O)Oc1ccccc1C(O)=O/image)
 
-![](https://cactus.nci.nih.gov/chemical/structure/CC(=O)Oc1ccccc1C(O)=O/image)
 
 ![](https://github.com/alvarovm/solarcelldata/blob/e94ae24f502622ff975423f8532be04ce8aa8628/figures/aspirin.gif)
 
