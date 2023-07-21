@@ -1,5 +1,7 @@
 # Solar Power for Affordable Housing through Computational Design of Low-Cost/High-Efficiency Solar Cells
 
+This project is part of the [Intro to HPC Bootcamp](https://github.com/NERSC/intro-HPC-bootcamp-2023) at Lawrence Berkeley National Laboratory in August 2023 and hosted by the Department of Energy (DOE) Advanced Scientific Computing Research (ASCR) Computing Facilities.
+
 ## Introduction
 
 World leaders argue that societies are in the transition to a Fourth Industrial Revolution (4IR). This period is characterized by the rapid deployment of technologies for transport, automatization, and clean energy production and storage. In the case of electricity, which fuels many activities from transportation to cloud services. Its sustainable production and storage is important to fight climate change and promote more egalitarian societies. Today frontline communities and individuals could own and control the sources of renewable energy, for example harvesting solar energy.
