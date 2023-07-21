@@ -1,4 +1,6 @@
-## Solar Power for Affordable Housing through Computational Design of Low-Cost/High-Efficiency Solar Cells
+# Solar Power for Affordable Housing through Computational Design of Low-Cost/High-Efficiency Solar Cells
+
+## Introduction
 
 World leaders argue that societies are in the transition to a Fourth Industrial Revolution (4IR). This period is characterized by the rapid deployment of technologies for transport, automatization, and clean energy production and storage. In the case of electricity, which fuels many activities from transportation to cloud services. Its sustainable production and storage is important to fight climate change and promote more egalitarian societies. Today frontline communities and individuals could own and control the sources of renewable energy, for example harvesting solar energy.
 
