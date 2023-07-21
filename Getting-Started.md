@@ -4,7 +4,7 @@
 
 To install / setup your environment to run the code for this project we need to
 
-* Download the data
+* [Download the data](https://github.com/alvarovm/solarcelldata/wiki/Getting-Started#download-the-data)
 * Install the DyeDB python package which we describe below.
 
 ### Clone the repo
