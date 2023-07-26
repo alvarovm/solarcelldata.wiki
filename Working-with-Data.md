@@ -78,6 +78,20 @@ Notice that in this example we are assigning a zero value to those cells that ar
 df.to_pickle('../data/mydata.pkl')
 ```
 
+## Data description
+
+```python
+df.count()
+```
+
+```python
+df.hist(bins=50, figsize=(15,15))
+plt.show()
+```
+
+
+# Machine Learning
+
 ## Unsupervised learning - Principal Component Analysis
 
 Principal component analysis (PCA) is a statistical procedure that uses an orthogonal transformation to convert a set of observations of possibly correlated variables into a set of values of linearly uncorrelated variables called principal components.
@@ -222,10 +236,10 @@ mol
 ```python
 from rdkit.Chem import Draw
 smiles = ['N#CC(=Cc1ccc(N(c2ccccc2)c2ccccc2)cc1)c1ccc(Cl)cc1','N#CC(=Cc1ccc(N(c2ccccc2)c2ccccc2)cc1)c1ccc(Br)cc1']
-lengend=['X = Cl','X = Br']
+lengend=['Cl','Br']
 from rdkit.Chem import MolFromSmiles as smi2mol
 mol = [smi2mol(e) for e in smiles]
-Draw.MolsToGridImage(mol, molsPerRow=2, subImgSize=(250,250), legends=lengend)
+Draw.MolsToGridImage(mol, molsPerRow=2, subImgSize=(250,250), legends=['X = {}'.format(x) for x in lengend] )
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/5add624a72bae9b70a17ea016de2e50c9d08d2fa/figures/molgrid.png)
 
