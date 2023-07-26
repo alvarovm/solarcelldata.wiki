@@ -39,7 +39,7 @@ df[df['Field_2' ] < 3.0]
 ```
 ## Operations among columns
 It is possible to do arithmetic operations with columns, for example adding `Field_1` and `Field_2` to create a new `Field_4` looks like:
-```
+```python
 df['Field_4' ] = df['Field_1' ] + df['Field_2' ] 
 ```
 ## RDKIT
