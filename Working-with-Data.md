@@ -80,31 +80,48 @@ t-SNE is a powerful tool for visualizing high-dimensional data, but it can be co
 The data from Pandas `Dataframe` could  
 
 ```python
-import numpy as np
+# import packages
+# datasets has the Iris dataset
+from sklearn import datasets
+
+# pandas and numPy for DataFrames and arrays
 import pandas as pd
+import numpy as np
+
+# pyplot and seaborn for plots
 import matplotlib.pyplot as plt
+import seaborn as sns
+
+# TSNE Model
 from sklearn.manifold import TSNE
 
-# Load the Iris dataset
-iris = pd.read_csv("iris.csv")
+# load the data and target values
+X, y = iris.data, iris.target
 
-# Create the TSNE model
-tsne = TSNE(n_components=2, perplexity=30, random_state=42)
-
-# Fit the model to the Iris dataset
-tsne_features = tsne.fit_transform(iris.drop("species", axis=1))
-
-# Create a Pandas DataFrame from the TSNE features
-tsne_df = pd.DataFrame(tsne_features, columns=["tsne_0", "tsne_1"])
-
-# Add the species labels to the DataFrame
-tsne_df["species"] = iris["species"]
-
-# Plot the TSNE results
-plt.scatter(tsne_df["tsne_0"], tsne_df["tsne_1"], c=tsne_df["species"], cmap="Spectral")
-plt.title("t-SNE visualization of the Iris dataset")
-plt.show()
+# create DataFrame with iris data
+df = pd.DataFrame(X, columns = iris.feature_names)
+df2 = df.copy()
+df3 = df.copy()
+df.head()
 ```
+
+![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse0.png)
+
+```python
+# initialize the model
+model = TSNE(learning_rate=100, random_state=2)
+
+# fit the model to the Iris Data
+transformed = model.fit_transform(X)
+df = pd.DataFrame(transformed)
+df.columns = ['x', 'y']
+df.head()
+```
+![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse1.png)
+```python
+sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
+```
+![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse2.png)
 
 ## RDKIT
 
