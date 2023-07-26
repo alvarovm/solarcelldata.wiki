@@ -1,6 +1,7 @@
 ## RDKIT
 
-## Converting `SMILES`  to molecule object
+## Converting `SMILES`  to a RDKIT molecule object
+
 
 ```
 from rdkit.Chem import MolFromSmiles as smi2mol
@@ -38,4 +39,14 @@ df = df.apply(lambda x: np.square(x) if x.name == 'd' else x, axis=1)
  
 # printing dataframe
 df
+```
+
+## Filtering values
+Using the previous example you can filter values with conditional expressions. For example, filtering all the rows with `Field_1` equals to `20.0`
+```python
+df[df['Field_1' ] == 20.0]
+```
+Or the rows with `Field_2` smaller than `3.0`
+```python
+df[df['Field_2' ] < 3.0]
 ```
