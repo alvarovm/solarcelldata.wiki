@@ -72,6 +72,40 @@ Notice that in this example we are assigning a zero value to those cells that ar
 df.to_pickle('../data/mydata.pkl')
 ```
 
+## T-SNE
+t-SNE (t-distributed stochastic neighbor embedding) is a non-linear dimensionality reduction algorithm that is commonly used to visualize high-dimensional data in a two or three-dimensional space. t-SNE works by finding a low-dimensional representation of the data that preserves the local structure of the data in the high-dimensional space. This means that similar data points in the high-dimensional space will be close together in the low-dimensional space, and dissimilar data points will be far apart.
+
+t-SNE is a powerful tool for visualizing high-dimensional data, but it can be computationally expensive. It is also important to note that t-SNE is a non-deterministic algorithm, which means that the results of the algorithm may vary slightly each time it is run.
+
+The data from Pandas `Dataframe` could  
+
+```python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.manifold import TSNE
+
+# Load the Iris dataset
+iris = pd.read_csv("iris.csv")
+
+# Create the TSNE model
+tsne = TSNE(n_components=2, perplexity=30, random_state=42)
+
+# Fit the model to the Iris dataset
+tsne_features = tsne.fit_transform(iris.drop("species", axis=1))
+
+# Create a Pandas DataFrame from the TSNE features
+tsne_df = pd.DataFrame(tsne_features, columns=["tsne_0", "tsne_1"])
+
+# Add the species labels to the DataFrame
+tsne_df["species"] = iris["species"]
+
+# Plot the TSNE results
+plt.scatter(tsne_df["tsne_0"], tsne_df["tsne_1"], c=tsne_df["species"], cmap="Spectral")
+plt.title("t-SNE visualization of the Iris dataset")
+plt.show()
+```
+
 ## RDKIT
 
 ## Converting `SMILES`  to a RDKIT molecule object
