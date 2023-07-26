@@ -68,7 +68,7 @@ Notice that in this example we are assigning a zero value to those cells that ar
 ## Storing `Dataframes`
 
 `Dataframes` could be saved in multiple formats, such as .XML, .CSV, JSON, Pickle, etc. For example, we could save in Pickle (binary) format as:
-```
+```python
 df.to_pickle('../data/mydata.pkl')
 ```
 
@@ -85,4 +85,3 @@ mol
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/a0a9c89f1b73656128c602476ec7413c22bd39ec/figures/smi2mol.png)
 
-## Pandas
