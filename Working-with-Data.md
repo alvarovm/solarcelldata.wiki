@@ -72,8 +72,9 @@ Notice that in this example we are assigning a zero value to those cells that ar
 df.to_pickle('../data/mydata.pkl')
 ```
 
-## Principal Component Analysis
-rincipal component analysis (PCA) is a statistical procedure that uses an orthogonal transformation to convert a set of observations of possibly correlated variables into a set of values of linearly uncorrelated variables called principal components.
+## Unsupervised learning - Principal Component Analysis
+
+Principal component analysis (PCA) is a statistical procedure that uses an orthogonal transformation to convert a set of observations of possibly correlated variables into a set of values of linearly uncorrelated variables called principal components.
 
 In other words, PCA is a way of reducing the dimensionality of a dataset while preserving as much of the information as possible. This can be useful for visualization, as it can make it easier to see patterns in high-dimensional data.
 
@@ -99,7 +100,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# TSNE Model
+# PCA Model
 from sklearn.decomposition import PCA
 
 # load the data and target values
@@ -112,6 +113,7 @@ df3 = df.copy()
 df.head()
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse0.png)
+
 ```python
 # initialize the model
 transformed = PCA(n_components=2).fit_transform(X)
@@ -120,6 +122,7 @@ df.columns = ['x', 'y']
 df.head()
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca1.png)
+
 ```python
 sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
 ```
@@ -127,7 +130,7 @@ sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
 
 
 
-## T-SNE
+## Cluster Analysis T-SNE
 t-SNE (t-distributed stochastic neighbor embedding) is a non-linear dimensionality reduction algorithm that is commonly used to visualize high-dimensional data in a two or three-dimensional space. t-SNE works by finding a low-dimensional representation of the data that preserves the local structure of the data in the high-dimensional space. This means that similar data points in the high-dimensional space will be close together in the low-dimensional space, and dissimilar data points will be far apart.
 
 t-SNE is a powerful tool for visualizing high-dimensional data, but it can be computationally expensive. It is also important to note that t-SNE is a non-deterministic algorithm, which means that the results of the algorithm may vary slightly each time it is run.
