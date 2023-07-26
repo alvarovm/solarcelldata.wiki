@@ -1,5 +1,5 @@
 
-
+## Pandas
 ### Applying a functions data 
 We can apply functions to a single row in a `Dataframe` with the method `.apply()`, see the following example:
 
@@ -55,6 +55,22 @@ import seaborn as sns
 sns.distplot(df['Field_1'].values[:])
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/ff4944f70dca30ebb26d23cded7955f980ecf8f6/figures/plot2.png)
+
+## Loading `Dataframes`
+
+Pandas can import data a variety of formats, including  spreadsheets such as .XML and . CSV. For example, we could load a file into `Dataframe` as:
+
+```python
+df = pd.read_csv('../data/mydata.csv').fillna(value = 0)
+```
+Notice that in this example we are assigning a zero value to those cells that are empty.
+
+## Storing `Dataframes`
+
+`Dataframes` could be saved in multiple formats, such as .XML, .CSV, JSON, Pickle, etc. For example, we could save in Pickle (binary) format as:
+```
+df.to_pickle('../data/mydata.pkl')
+```
 
 ## RDKIT
 
