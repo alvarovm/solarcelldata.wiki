@@ -209,7 +209,7 @@ HDBSCAN is a relatively new algorithm, but it has been shown to be effective in 
 ## Converting `SMILES`  to a RDKIT molecule object
 
 
-```
+```python
 from rdkit.Chem import MolFromSmiles as smi2mol
 smi = 'Clc1ccc(c(c1)Cl)OCCn1cncc1'
 mol = smi2mol(smi)
@@ -217,5 +217,16 @@ mol
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/a0a9c89f1b73656128c602476ec7413c22bd39ec/figures/smi2mol.png)
 
+## Visualizing data in a grid
+
+```python
+from rdkit.Chem import Draw
+smiles = ['N#CC(=Cc1ccc(N(c2ccccc2)c2ccccc2)cc1)c1ccc(Cl)cc1','N#CC(=Cc1ccc(N(c2ccccc2)c2ccccc2)cc1)c1ccc(Br)cc1']
+lengend=['X = Cl','X = Br']
+from rdkit.Chem import MolFromSmiles as smi2mol
+mol = [smi2mol(e) for e in smiles]
+Draw.MolsToGridImage(mol, molsPerRow=2, subImgSize=(250,250), legends=lengend)
+```
+![](https://github.com/alvarovm/solarcelldata/blob/5add624a72bae9b70a17ea016de2e50c9d08d2fa/figures/molgrid.png)
 
 
