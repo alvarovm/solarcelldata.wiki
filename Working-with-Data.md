@@ -37,6 +37,12 @@ Or the rows with `Field_2` smaller than `3.0`
 ```python
 df[df['Field_2' ] < 3.0]
 ```
+
+It is possible to take just a sample of the whole data set. In this example we take `1000` random rows
+```python
+df =df.sample(n=1000)
+```
+
 ## Operations among columns
 It is possible to do arithmetic operations with columns, for example adding `Field_1` and `Field_2` to create a new `Field_4` looks like:
 ```python
@@ -103,6 +109,9 @@ import seaborn as sns
 # PCA Model
 from sklearn.decomposition import PCA
 
+# Get dataset
+iris = datasets.load_iris()
+
 # load the data and target values
 X, y = iris.data, iris.target
 
@@ -153,6 +162,10 @@ import seaborn as sns
 # TSNE Model
 from sklearn.manifold import TSNE
 
+# Get dataset
+iris = datasets.load_iris()
+
+
 # load the data and target values
 X, y = iris.data, iris.target
 
@@ -181,6 +194,16 @@ sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse2.png)
 
+
+## Clustering with HDBSCAN
+HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) is a clustering algorithm that is based on density. It works by first identifying clusters of high density, and then merging these clusters together until all of the data points have been assigned to a cluster.
+
+HDBSCAN is a density-based algorithm, which means that it only considers the density of data points when clustering. This makes it different from other clustering algorithms, such as k-means, which consider the distance between data points when clustering.
+
+HDBSCAN is a relatively new algorithm, but it has been shown to be effective in a variety of clustering tasks. It is particularly well-suited for clustering data that is not well-separated, such as data that has noise or outliers.
+
+![](https://github.com/alvarovm/solarcelldata/blob/a699855ae52d868a3631a4be54fb028bd5d44509/figures/hdbscan.png)
+
 ## RDKIT
 
 ## Converting `SMILES`  to a RDKIT molecule object
@@ -193,4 +216,6 @@ mol = smi2mol(smi)
 mol
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/a0a9c89f1b73656128c602476ec7413c22bd39ec/figures/smi2mol.png)
+
+
 
