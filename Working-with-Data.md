@@ -72,6 +72,61 @@ Notice that in this example we are assigning a zero value to those cells that ar
 df.to_pickle('../data/mydata.pkl')
 ```
 
+## Principal Component Analysis
+rincipal component analysis (PCA) is a statistical procedure that uses an orthogonal transformation to convert a set of observations of possibly correlated variables into a set of values of linearly uncorrelated variables called principal components.
+
+In other words, PCA is a way of reducing the dimensionality of a dataset while preserving as much of the information as possible. This can be useful for visualization, as it can make it easier to see patterns in high-dimensional data.
+
+PCA works by finding the directions in the data that have the most variance. These directions are called principal components. The first principal component is the direction with the most variance, the second principal component is the direction with the second most variance, and so on.
+
+The principal components are then ranked in order of decreasing variance. The first principal component will contain the most information about the data, the second principal component will contain the second most information, and so on.
+
+PCA can be used to reduce the dimensionality of a dataset by selecting a subset of the principal components. For example, if a dataset has 100 features, we could use PCA to reduce the dimensionality to 10 or 20 features.
+
+The number of principal components to select depends on the specific application. In general, we want to select enough principal components to capture as much of the information in the data as possible, while still keeping the number of dimensions manageable.
+
+
+```python
+# import packages
+# datasets has the Iris dataset
+from sklearn import datasets
+
+# pandas and numPy for DataFrames and arrays
+import pandas as pd
+import numpy as np
+
+# pyplot and seaborn for plots
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# TSNE Model
+from sklearn.decomposition import PCA
+
+# load the data and target values
+X, y = iris.data, iris.target
+
+# create DataFrame with iris data
+df = pd.DataFrame(X, columns = iris.feature_names)
+df2 = df.copy()
+df3 = df.copy()
+df.head()
+```
+![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse0.png)
+```python
+# initialize the model
+transformed = PCA(n_components=2).fit_transform(X)
+df = pd.DataFrame(X_reduced)
+df.columns = ['x', 'y']
+df.head()
+```
+![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca1.png)
+```python
+sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
+```
+![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca2.png)
+
+
+
 ## T-SNE
 t-SNE (t-distributed stochastic neighbor embedding) is a non-linear dimensionality reduction algorithm that is commonly used to visualize high-dimensional data in a two or three-dimensional space. t-SNE works by finding a low-dimensional representation of the data that preserves the local structure of the data in the high-dimensional space. This means that similar data points in the high-dimensional space will be close together in the low-dimensional space, and dissimilar data points will be far apart.
 
