@@ -1,5 +1,5 @@
 
-## Pandas
+## Pandas cookbook
 ### Applying a functions data 
 We can apply functions to a single row in a `Dataframe` with the method `.apply()`, see the following example:
 
