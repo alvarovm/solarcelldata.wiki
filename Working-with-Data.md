@@ -256,7 +256,83 @@ Alternatively, we could append the HDSCAN results to our `Dataframe`. For exampl
 df['cluster']=cluster_tsne.labels_
 df['clusterprob']=cluster_tsne.probabilities_
 ```
-## RDKIT
+
+## Supervised learning - Gaussian Regression Process
+
+Gaussian process regression (GPR) is a machine learning technique that can be used to predict a continuous value (such as temperature or height) from a set of input data. GPR is a nonparametric method, which means that it does not make any assumptions about the underlying distribution of the data. This makes GPR very flexible and can be used to model a wide variety of data.
+
+GPR works by assuming that the function that maps from the input data to the output value is a Gaussian process. A Gaussian process is a distribution over functions that means that any finite number of outputs from the function will be jointly Gaussian distributed. This means that we can use the properties of Gaussian distributions to make predictions about the output value for a new input.
+
+One of the advantages of GPR is that it can provide uncertainty estimates for its predictions. This is because the Gaussian process distribution also defines a distribution over the uncertainty of the predictions. This can be useful for applications where it is important to know how confident we are in our predictions.
+
+GPR is a powerful machine learning technique that can be used for a variety of tasks. It is particularly well-suited for tasks where the underlying distribution of the data is unknown or where it is important to be able to provide uncertainty estimates for the predictions.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.datasets import load_iris
+
+# Load the iris dataset
+iris = load_iris()
+
+# Create the features and target variables
+X = iris.data
+y = iris.target
+
+# Create a Gaussian process regressor
+gpr = GaussianProcessRegressor()
+
+# Fit the regressor to the data
+gpr.fit(X, y)
+
+# Predict the target values for the test data
+predictions = gpr.predict(X)
+
+# Calculate the mean squared error
+mse = np.mean((predictions - y)**2)
+
+print("Mean squared error:", mse)
+```
+
+## Supervised learning - Random Forest
+Random forest is a machine learning algorithm that can be used for both classification and regression tasks. It is a type of ensemble learning algorithm, which means that it combines the predictions of multiple decision trees to make a final prediction.
+
+To understand how random forest works, let's first take a look at decision trees. A decision tree is a simple machine learning algorithm that can be used to make predictions by splitting the data into smaller and smaller groups until the predictions are clear. For example, a decision tree could be used to predict whether a patient has cancer by asking a series of questions about the patient's symptoms.
+
+Random forest works by creating a set of decision trees, each of which is trained on a different subset of the data. The trees are created by randomly selecting features from the data and then splitting the data based on those features. This process is repeated until the desired number of trees is created.
+
+The final prediction is made by combining the predictions of the individual trees. This is done by taking the majority vote of the trees for classification tasks or the average of the trees for regression tasks.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.datasets import load_iris
+
+# Load the iris dataset
+iris = load_iris()
+
+# Create the features and target variables
+X = iris.data
+y = iris.target
+
+# Create a random forest regressor with 100 trees
+rf = RandomForestRegressor(n_estimators=100)
+
+# Fit the regressor to the data
+rf.fit(X, y)
+
+# Predict the target values for the test data
+predictions = rf.predict(X)
+
+# Calculate the mean squared error
+mse = np.mean((predictions - y)**2)
+
+print("Mean squared error:", mse)
+```
+
+# RDKIT
 
 ## Converting `SMILES`  to a RDKIT molecule object
 
