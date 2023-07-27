@@ -78,11 +78,20 @@ Notice that in this example we are assigning a zero value to those cells that ar
 df.to_pickle('../data/mydata.pkl')
 ```
 
-## Data description
+## Useful methods data description
+
+In cases when the amount of data is large Pandas has methods that could give you a glimpse of the content. The method `count()` prints out the number of elements.
 
 ```python
 df.count()
 ```
+The method `describe()` gets a number of useful summaries for a dataset, including minimum, maximum, mean, deviation, etc.
+
+```python
+df.describe()
+```
+
+The method `hist()` could give you a visual reference of the data, and how this is distributed.
 
 ```python
 df.hist(bins=50, figsize=(15,15))
@@ -216,8 +225,37 @@ HDBSCAN is a density-based algorithm, which means that it only considers the den
 
 HDBSCAN is a relatively new algorithm, but it has been shown to be effective in a variety of clustering tasks. It is particularly well-suited for clustering data that is not well-separated, such as data that has noise or outliers.
 
+Using the `Dataframe` from the t-SNE analysis in the previous section, we could obtain the clusters from HDSCAN with the following script:
+
+```python
+
+import hdbscan
+cluster_tsne = hdbscan.HDBSCAN(min_cluster_size=2
+                               , gen_min_span_tree=True)
+cluster_tsne.fit(transformed)
+plt.figure(figsize=(6,8))
+plt.scatter(transformed.T[0], transformed.T[1], marker='o',c=cluster_tsne.labels_,s=5, cmap='brg')
+#plt.scatter(tsne_X.T[0], df[ 'lambda_sTDA (nm)'][x_index].values[:]  , marker='o',c=cluster_tsne.labels_,s=50, cmap='hsv')
+        
+
+#plt.scatter(X_skernpca[y==1, 0], X_skernpca[y==1, 1], 
+#             color='blue', marker='o', alpha=0.5)
+
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Organic Dyes: HDBSCAN')
+cbar = plt.colorbar(orientation='horizontal')
+cbar.set_label('Cluster Label')
+plt.show()
+```
 ![](https://github.com/alvarovm/solarcelldata/blob/a699855ae52d868a3631a4be54fb028bd5d44509/figures/hdbscan.png)
 
+Alternatively, we could append the HDSCAN results to our `Dataframe`. For example:
+ 
+```python
+df['cluster']=cluster_tsne.labels_
+df['clusterprob']=cluster_tsne.probabilities_
+```
 ## RDKIT
 
 ## Converting `SMILES`  to a RDKIT molecule object
