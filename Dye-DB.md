@@ -1,0 +1,15 @@
+# Dye DB
+
+Dyes are molecules that absorb light with wavelengths with the visible spectra. These molecules provide color to materials and liquids. Organic dyes are particular important because could come from natural sources and be environmentally friendly.  In particular, dye are the core component of sensitized solar cells (DSSC). One of the biggest challenges to have efficient DSSC is to find the best dyes that could  harvest light in a wide spectrum and absorb lots of photons and donate electrons.
+
+In a recent publication, Prof. Jacqueline Cole (University of Cambridge and Argonne National Laboratory) reported a large organic dye data set. This data set was generated using datamining tools to extract chemical compounds published in the last 30 years in scientific articles, nearly 140,000 papers. Additionally to a large list of chemicals that have optical activity, this data set contains experimental data, such as first peak of excitation energy and extinction coefficient, which is proportional to the light absorption, and includes theoretical evaluations from quantum chemistry methods.
+
+One of the first approximations to evaluate how easy a molecule could be excited is the energy difference (gap) between the Highest Occupied Molecular Orbital (HOMO) and the Lowest Unoccupied Molecular Orbital (LUMO). This approach is not accurate because in most of the cases because assumes that the orbitals are fixed and only one electron participate. Other approaches more advanced use time dependent quantum chemical calculations. Quantum chemical calculations could be computational expensive, but they are considered the state-of-the-art. Some affordable approximations such semi empirical quantum chemistry methods could provide quick approximation with moderate computational resources. One disadvantage of such approximations is the accuracy in their predictions, which could led to wrong results. 
+
+In this project, we would analyze Prof. Cole dataset. We would find relations between experimental and theoretical results. We would find molecules within particular compositions, and find underlying patterns that provide optical activity. Also, we would use unsupervised machine learning, to explore the database without any chemical assumption, and we would compare this chemistry concepts such as electron delocalization and aromaticity. We would apply supervised learning to use this data set to predict molecular properties.
+
+Why is this interesting in a HPC workshop? This data set was produced in one of the largest computing facilities in US. The techniques used here to describe the datasets are common for other data science projects. We would take advantage of hardware acceleration and we will compare the performance of specialized libraries. 
+
+
+## Reference
+Beard, E.J., Sivaraman, G., Vázquez-Mayagoitia, Á. et al. Comparative dataset of experimental and computational attributes of UV/vis absorption spectra. Sci Data 6, 307 (2019). [https://doi.org/10.1038/s41597-019-0306-0](https://www.nature.com/articles/s41597-019-0306-0)
