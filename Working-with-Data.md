@@ -281,4 +281,15 @@ Draw.MolsToGridImage(mol, molsPerRow=2, subImgSize=(250,250), legends=['X = {}'.
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/5add624a72bae9b70a17ea016de2e50c9d08d2fa/figures/molgrid.png)
 
+## Computing the Morgan fingerprint of a molecule
 
+One way to translate molecules in forms that computers could represent as mathematical objects, such as vector or matrices, are the fingerprints. In this representation we could compare molecules and define similarity. Rdkit package include a good number of fingerprints, see this
+[tutorial](https://greglandrum.github.io/rdkit-blog/posts/2023-01-18-fingerprint-generator-tutorial.html).
+
+For example, the Morgan fingerprint constructs vectors fragmenting molecules around an atom  within a radius. The algorithm counts how many fragments are present and produces a vector with positive real numbers. Alternatively, this could produce a bit vectors that just indicate whether the fragment is present or not. For small and medium size molecules radius 6 and vector length of 1024 is enough. See the follow example for a bit vector.
+
+```python
+from rdkit.Chem.rdMolDescriptors import  GetMorganFingerprintAsBitVect
+np.array(GetMorganFingerprintAsBitVect(mol, radius=6, nBits=2048))
+```
+`array([0, 0, 0, ..., 0, 0, 1])`
