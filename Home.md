@@ -23,9 +23,3 @@ This project is intended for students with an interest in data science, renewabl
 * 3rd Industrial Revolution by Jeremy Rifkin
 
 [![The Third Industrial Revolution: A Radical New Sharing Economy](http://img.youtube.com/vi/QX3M8Ka9vUA/0.jpg)](https://www.youtube.com/watch?v=QX3M8Ka9vUA "The Third Industrial Revolution: A Radical New Sharing Economy")
-
-### Author
-* Alvaro Vazquez-Mayagoitia, Argonne National Laboratory, [home](https://web.cps.anl.gov/~vama/ "Alvaro Mayagoitia Webpage")
-
-
-All rights reserved, Argonne National Laboratory
