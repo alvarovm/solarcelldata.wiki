@@ -265,7 +265,7 @@ df['clusterprob']=cluster_tsne.probabilities_
 from rdkit.Chem import MolFromSmiles as smi2mol
 smi = 'Clc1ccc(c(c1)Cl)OCCn1cncc1'
 mol = smi2mol(smi)
-mol
+Draw.MolToImage(mol,size=(800, 800))
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/a0a9c89f1b73656128c602476ec7413c22bd39ec/figures/smi2mol.png)
 
