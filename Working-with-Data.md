@@ -281,7 +281,7 @@ Draw.MolsToGridImage(mol, molsPerRow=2, subImgSize=(250,250), legends=['X = {}'.
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/5add624a72bae9b70a17ea016de2e50c9d08d2fa/figures/molgrid.png)
 
-## Computing the Morgan fingerprint of a molecule
+## Computing the fingerprint of a molecule
 
 One way to translate molecules in forms that computers could represent as mathematical objects, such as vector or matrices, are the fingerprints. In this representation we could compare molecules and define similarity. Rdkit package include a good number of fingerprints, see this
 [tutorial](https://greglandrum.github.io/rdkit-blog/posts/2023-01-18-fingerprint-generator-tutorial.html).
@@ -292,4 +292,15 @@ For example, the Morgan fingerprint constructs vectors fragmenting molecules aro
 from rdkit.Chem.rdMolDescriptors import  GetMorganFingerprintAsBitVect
 np.array(GetMorganFingerprintAsBitVect(mol, radius=6, nBits=2048))
 ```
+
 `array([0, 0, 0, ..., 0, 0, 1])`
+
+## Computing molecular descriptors
+A molecular descriptor in cheminformatics is a numerical value that summarizes a particular property of a molecule. Many times descriptors are not unique, therefore, for machine learning is preferable to use a set of descriptors. For an overview of the descriptor implemented in RDkit visit [this blog](https://greglandrum.github.io/rdkit-blog/posts/2022-12-23-descriptor-tutorial.html).
+```python
+import rdkit.Chem.Descriptors as Descriptors
+#Compute molecular weight
+Descriptors.MolWt(mol)
+```
+
+`257.11999999999995`
