@@ -294,6 +294,7 @@ mse = np.mean((predictions - y)**2)
 
 print("Mean squared error:", mse)
 ```
+`Mean squared error: 0.006245333333333333`
 
 ## Supervised learning - Random Forest
 Random forest is a machine learning algorithm that can be used for both classification and regression tasks. It is a type of ensemble learning algorithm, which means that it combines the predictions of multiple decision trees to make a final prediction.
@@ -330,6 +331,53 @@ predictions = rf.predict(X)
 mse = np.mean((predictions - y)**2)
 
 print("Mean squared error:", mse)
+```
+`Mean squared error: 0.006245333333333333`
+
+## Feature selection with Random Forest method
+Feature selection is the process of selecting the most important features from a dataset for a machine learning model. This can be done for a variety of reasons, such as to improve the accuracy of the model, to reduce the complexity of the model, or to make the model more interpretable.
+
+Random forest is a machine learning algorithm that can be used for both classification and regression tasks. It is a type of ensemble learning algorithm, which means that it combines the predictions of multiple decision trees to make a final prediction.
+
+Random forest can also be used for feature selection. The way it works is that each decision tree in the random forest is trained on a different subset of the features. This means that each tree will learn to focus on different features. The importance of a feature is then determined by how often it is used to split the data in the decision trees.
+
+The features with the highest importance are the ones that are most important for making predictions. These features can then be selected for the machine learning model.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+
+# Load the iris dataset
+iris = load_iris()
+
+# Create the features and target variables
+X = iris.data
+y = iris.target
+
+# Create a random forest classifier
+rf = RandomForestClassifier(n_estimators=100)
+
+# Fit the classifier to the data
+rf.fit(X, y)
+
+# Calculate the feature importances
+importances = rf.feature_importances_
+
+# Print the feature importances
+print(importances)
+
+# Select the top 2 features
+top_2_features = np.argsort(importances)[-2:]
+
+# Print the top 2 features
+print(top_2_features)
+```
+
+```
+[0.09179974 0.02709257 0.45509135 0.42601634]
+[3 2]
 ```
 
 # RDKIT
