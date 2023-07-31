@@ -8,21 +8,21 @@ To install / setup your environment to run the code for this project we need to
 * Install the DyeDB python package which we describe below.
 
 ### Clone the repo
-1. Clone the [Githhub repo](https://github.com/alvarovm/dyecelldata)
+1. Clone the [Githhub repo](https://github.com/alvarovm/solarcelldata)
 ```
-git clone https://github.com/alvarovm/dyecelldata
-cd ./dyecelldata
+git clone git@github.com:alvarovm/solarcelldata.git
+cd ./solarcelldata
 ```
 2. Create a virtual enviroment with [conda](anaconda.com)
 ```
 conda create -f enviroment.yml
-conda activate dyecelldata
+conda activate solarcelldata
 ```
 
 ### Download the data
 
 ```
-cd  ./dyecelldata/data
+cd  ./solarcelldata/data
 sh download.sh
 ```
 
