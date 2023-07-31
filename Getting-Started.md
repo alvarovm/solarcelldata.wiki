@@ -8,14 +8,29 @@ To install / setup your environment to run the code for this project we need to
 * Install the DyeDB python package which we describe below.
 
 ### Clone the repo
+### In NERSC computers
+1. Clone the [Githhub repo](https://github.com/alvarovm/solarcelldata)
+```
+git clone /global/cfs/cdirs/m4388/Project3-ANL3/solarcelldata
+cd ./solarcelldata
+```
+2. Create a virtual environment with [conda](anaconda.com)
+```
+module add python
+conda activate /global/common/software/m4388/solarcelldata/
+```
+
+
+
+#### Outside NERSC
 1. Clone the [Githhub repo](https://github.com/alvarovm/solarcelldata)
 ```
 git clone git@github.com:alvarovm/solarcelldata.git
 cd ./solarcelldata
 ```
-2. Create a virtual enviroment with [conda](anaconda.com)
+2. Create a virtual environment with [conda](anaconda.com)
 ```
-conda create -f enviroment.yml
+conda create -f environment.yml
 conda activate solarcelldata
 ```
 
