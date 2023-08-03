@@ -67,7 +67,7 @@ For this project each student can request 1/4 of a GPU node, having access to 32
 * Change QOS to "shared"
 * Change cpus-per-task to 32
 * Change gpus-per-task to 1
-* Set reservation to <reservation on that day>
+* Set reservation to _reservation on that day_
 
 **Notice**  that not all the exercises and notebooks would be benefited of GPUs.
 
