@@ -116,6 +116,6 @@ You can visualize the aspirine's SMILES in the follow link: [https://cactus.nci.
 
 ![](https://github.com/alvarovm/solarcelldata/blob/e94ae24f502622ff975423f8532be04ce8aa8628/figures/aspirin.gif)
 
-## Example
+
 
 
