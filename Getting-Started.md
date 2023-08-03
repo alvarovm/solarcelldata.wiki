@@ -71,7 +71,7 @@ For this project each student can request 1/4 of a GPU node, having access to 32
 
 **Notice**  that not all the exercises and notebooks would be benefited of GPUs.
 
-Once you have opened a jupyter server, you can open a terminal and modify your files. Also, you can browse your files and open jupyter notebooks  (files ending with the extension .ipynb).
+Once you opened a jupyter server, then you can open a terminal to modify your files, or browse your files (left menu) and open jupyter notebooks  (files ending with the extension .ipynb).
 
 We have prepared a specific kernel for the materials of this project. The kernel selections is found in the upper right corner of the notebook, and it will look like (select hpc-bootcamp-solarcelldata):
 
