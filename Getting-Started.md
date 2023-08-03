@@ -80,7 +80,9 @@ We have prepared a specific kernel for the materials of this project. The kernel
 Tutorial video:
 
 
-![](https://youtu.be/4EjLHBAEknc)
+
+[![Jupyter notebook Dye Sensitized Solar Cell](http://img.youtube.com/vi/4EjLHBAEknc/0.jpg)](https://www.youtube.com/watch?v=4EjLHBAEknc "Opening a notebook in NERSC")
+
 
 
 ## Tools for working with molecules
