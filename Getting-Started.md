@@ -77,6 +77,11 @@ We have prepared a specific kernel for the materials of this project. The kernel
 
 ![](https://github.com/alvarovm/solarcelldata/blob/cf6a2df7c123875713066bdbe391c6dc58a9ee4b/figures/kernel.png)
 
+Tutorial video:
+
+
+![](https://youtu.be/4EjLHBAEknc)
+
 
 ## Tools for working with molecules
 
