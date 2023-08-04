@@ -14,7 +14,7 @@ Why is this interesting in an HPC workshop? This data set was produced in one of
 
 The data set in distributed in a CSV file (spread sheet like). We will use PANDAS package open the data set. See the section [Getting Started](https://github.com/alvarovm/solarcelldata/wiki/Getting-Started). Opening the data set looks like:
 
-```python'
+```python
 import pandas as pd
 df = pd.read_csv('../data/extended_db_Zindo_Nov_2019_V5.csv').fillna(value = 0)
 print('Column names: {}'.format(str(df.columns.tolist())))
