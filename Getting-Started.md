@@ -34,17 +34,6 @@ conda create -f environment.yml
 conda activate solarcelldata
 ```
 
-### Download the data
-
-```
-cd  ./solarcelldata/data
-sh download.sh
-```
-
-###
-
-https://github.com/CannyLab/tsne-cuda/blob/master/INSTALL.md
-
 ## Working with Jupyter server at NERSC
 
 For this project we will use [Jupyter notebooks](https://jupyter.readthedocs.io/en/latest/).
