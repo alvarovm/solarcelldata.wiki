@@ -94,6 +94,7 @@ df.describe()
 The method `hist()` could give you a visual reference of the data, and how this is distributed.
 
 ```python
+import matplotlib.pyplot as plt
 df.hist(bins=50, figsize=(15,15))
 plt.show()
 ```
