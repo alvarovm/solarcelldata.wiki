@@ -149,7 +149,7 @@ df.head()
 
 ```python
 # initialize the model
-transformed = PCA(n_components=2).fit_transform(X)
+X_reduced= PCA(n_components=2).fit_transform(X)
 df = pd.DataFrame(X_reduced)
 df.columns = ['x', 'y']
 df.head()
