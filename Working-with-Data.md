@@ -154,13 +154,14 @@ df = pd.DataFrame(X_reduced)
 df.columns = ['x', 'y']
 df.head()
 ```
-![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca1.png)
+![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca2.png)
+
 
 ```python
 sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
 ```
-![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca2.png)
 
+![](https://github.com/alvarovm/solarcelldata/blob/eff8f8992ce184f66e88fd0c373c297384a7e315/figures/pca1.png)
 
 
 ## Cluster Analysis T-SNE
