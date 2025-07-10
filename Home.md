@@ -1,6 +1,6 @@
 # Solar Power for Affordable Housing through Computational Design of Low-Cost/High-Efficiency Solar Cells
 
-This project is part of the [Intro to HPC Bootcamp](https://github.com/NERSC/intro-HPC-bootcamp-2023) at Lawrence Berkeley National Laboratory in August 2023 and hosted by the Department of Energy (DOE) Advanced Scientific Computing Research (ASCR) Computing Facilities.
+This project is part of the [Intro to HPC Bootcamp](https://github.com/Wilber/intro-HPC-2025) held in person at Argonne National Laboratory (ANL) in August 2025 and hosted by the Department of Energy (DOE) Advanced Scientific Computing Research (ASCR) Computing Facilities.
 
 ## Introduction
 
