@@ -194,7 +194,7 @@ For data visualization, t-SNE provides an effective way to explore and present h
 ### Basic Computation of t-SNE
 
 The t-SNE algorithm involves several key steps:
-1. Compute Pairwise Similarities: In the high-dimensional space, the similarity between two data points is computed using a Gaussian distribution. The similarity _pij_​ between points _xi_​ and _xj_​ is given by:
+1. Compute Pairwise Similarities: In the high-dimensional space, the similarity between two data points is computed using a Gaussian distribution. The similarity _ pij _​ between points _xi_​ and _xj_​ is given by:
 
 ![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/tsne1e.png)
 
@@ -213,6 +213,8 @@ where _σi​_ is the bandwidth of the Gaussian centered at _xi_​.
 ![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/tsne4e.png)
 
 This optimization is typically performed using gradient descent.
+
+### How to use t-SNE with python
 
 The data from Pandas `Dataframe` could  
 
@@ -266,11 +268,34 @@ sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
 
 
 ## Clustering with HDBSCAN
-HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) is a clustering algorithm that is based on density. It works by first identifying clusters of high density, and then merging these clusters together until all of the data points have been assigned to a cluster.
+HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) is an advanced clustering algorithm that builds upon the principles of DBSCAN, a popular density-based clustering method. Unlike traditional clustering algorithms like k-means, which partition data based on the distance between points, HDBSCAN focuses on the density of data points. This approach allows it to effectively identify clusters in datasets that are noisy or contain outliers, making it particularly useful for real-world applications where data is often imperfect.
 
 HDBSCAN is a density-based algorithm, which means that it only considers the density of data points when clustering. This makes it different from other clustering algorithms, such as k-means, which consider the distance between data points when clustering.
 
 HDBSCAN is a relatively new algorithm, but it has been shown to be effective in a variety of clustering tasks. It is particularly well-suited for clustering data that is not well-separated, such as data that has noise or outliers.
+
+### How HDBSCAN Works
+
+1. Density-Based Clustering: HDBSCAN starts by identifying regions of high density in the data. It defines density using the concept of "core distance," which is the distance to the nearest point that satisfies a minimum number of neighbors. This is crucial for understanding the local density around each point.
+
+2. Hierarchical Clustering: Once dense regions are identified, HDBSCAN constructs a hierarchy of clusters by progressively merging these regions based on their density connectivity. This hierarchical approach allows it to capture the natural structure of the data at different levels of granularity.
+
+3. Extraction of Stable Clusters: From the hierarchy, HDBSCAN extracts the most stable clusters using a measure called "excess of mass." This ensures that the resulting clusters are robust and meaningful, even in the presence of noise.
+
+Elemental Equations
+
+While HDBSCAN involves complex computations, some fundamental concepts can be simplified for understanding:
+
+* Core Distance: For a point pp, the core distance core(p)core(p) is defined as the distance to its kk-th nearest neighbor, where kk is a parameter specifying the minimum number of points required to form a dense region.
+    _core(p)=distance(p,k-th nearest neighbor)_
+
+
+*Mutual Reachability Distance: Between two points pp and qq, the mutual reachability distance is defined as:
+    _mreach(p,q)=max⁡(core(p),core(q),distance(p,q))_
+ 
+This distance metric helps in constructing the hierarchy by considering both the density and the spatial proximity of points
+
+#### Using `hdbscan` module in python
 
 Using the `Dataframe` from the t-SNE analysis in the previous section, we could obtain the clusters from HDSCAN with the following script:
 
@@ -306,13 +331,17 @@ df['clusterprob']=cluster_tsne.probabilities_
 
 ## Supervised learning - Gaussian Regression Process
 
-Gaussian process regression (GPR) is a machine learning technique that can be used to predict a continuous value (such as temperature or height) from a set of input data. GPR is a nonparametric method, which means that it does not make any assumptions about the underlying distribution of the data. This makes GPR very flexible and can be used to model a wide variety of data.
+Gaussian process regression (GPR) is a machine learning technique that can be used to predict a continuous value (such as temperature or height) from a set of input data. Unlike parametric methods, which assume a specific form for the data distribution, GPR is nonparametric.  This means it does not impose a predefined structure on the data, making it highly adaptable to various types of datasets.
 
 GPR works by assuming that the function that maps from the input data to the output value is a Gaussian process. A Gaussian process is a distribution over functions that means that any finite number of outputs from the function will be jointly Gaussian distributed. This means that we can use the properties of Gaussian distributions to make predictions about the output value for a new input.
 
 One of the advantages of GPR is that it can provide uncertainty estimates for its predictions. This is because the Gaussian process distribution also defines a distribution over the uncertainty of the predictions. This can be useful for applications where it is important to know how confident we are in our predictions.
 
 GPR is a powerful machine learning technique that can be used for a variety of tasks. It is particularly well-suited for tasks where the underlying distribution of the data is unknown or where it is important to be able to provide uncertainty estimates for the predictions.
+
+[See more about Gaussian Process in wikipedia](https://en.wikipedia.org/wiki/Gaussian_process)
+[Learn more, visual exploration](https://distill.pub/2019/visual-exploration-gaussian-processes/)
+
 
 ```python
 import numpy as np
@@ -344,11 +373,13 @@ print("Mean squared error:", mse)
 `Mean squared error: 0.006245333333333333`
 
 ## Supervised learning - Random Forest
-Random forest is a machine learning algorithm that can be used for both classification and regression tasks. It is a type of ensemble learning algorithm, which means that it combines the predictions of multiple decision trees to make a final prediction.
+Random Forest is a popular and powerful machine learning method used primarily for classification and regression tasks. It is an ensemble learning technique, which means it builds multiple models and combines them to improve overall performance. Specifically, Random Forest constructs a multitude of decision trees during training and outputs the mode of their classes (for classification) or the mean prediction (for regression) as the final result.
 
 To understand how random forest works, let's first take a look at decision trees. A decision tree is a simple machine learning algorithm that can be used to make predictions by splitting the data into smaller and smaller groups until the predictions are clear. For example, a decision tree could be used to predict whether a patient has cancer by asking a series of questions about the patient's symptoms.
 
-Random forest works by creating a set of decision trees, each of which is trained on a different subset of the data. The trees are created by randomly selecting features from the data and then splitting the data based on those features. This process is repeated until the desired number of trees is created.
+Random forest works by creating a set of decision trees, each of which is trained on a different subset of the data. The trees are created by randomly selecting features from the data and then splitting the data based on those features. This process is repeated until the desired number of trees is created. This means some data points may be repeated in a sample, while others may be left out.
+
+In addition to sampling data points, Random Forest introduces randomness by selecting a random subset of features for each split in a tree. This helps in making the trees less correlated and more diverse, which improves the robustness of the model.
 
 The final prediction is made by combining the predictions of the individual trees. This is done by taking the majority vote of the trees for classification tasks or the average of the trees for regression tasks.
 
@@ -429,13 +460,19 @@ print(top_2_features)
 
 # RDKIT
 
-## Converting `SMILES`  to a RDKIT molecule object
+RDKit is an open-source software toolkit designed for cheminformatics, which is the application of computer science to chemical data. It provides a collection of tools for handling and analyzing chemical information, making it essential for tasks like molecular modeling, drug discovery, and chemical database management. RDKit is particularly popular in computational chemistry and bioinformatics due to its versatility and integration capabilities.
 
+Key features of RDKit include the ability to read and write various chemical file formats, perform substructure searches, generate molecular fingerprints, and calculate molecular descriptors. It also supports molecular visualization and offers functionalities for simulating chemical reactions. RDKit is implemented in C++ but provides Python bindings, making it accessible and easy to use for those familiar with Python programming.
+
+## Converting `SMILES`  to a RDKIT molecule object
+SMILES (Simplified Molecular Input Line Entry System) strings are a notation system used to represent chemical structures in a linear text format. They encode molecular structures using short ASCII strings, allowing for easy storage and manipulation in computational applications. SMILES strings capture the connectivity and arrangement of atoms, bonds, and rings in a molecule. For example, "C" represents a carbon atom, while "O" represents oxygen. SMILES are widely used in cheminformatics for tasks like database searching and molecular modeling, providing a compact and efficient way to handle chemical information in software applications.
 
 ```python
 from rdkit.Chem import MolFromSmiles as smi2mol
+#SMILES strings example
 smi = 'Clc1ccc(c(c1)Cl)OCCn1cncc1'
 mol = smi2mol(smi)
+#Print out molecule plot
 Draw.MolToImage(mol,size=(800, 800))
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/a0a9c89f1b73656128c602476ec7413c22bd39ec/figures/smi2mol.png)
