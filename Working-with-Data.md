@@ -106,13 +106,23 @@ plt.show()
 
 Principal component analysis (PCA) is a statistical procedure that uses an orthogonal transformation to convert a set of observations of possibly correlated variables into a set of values of linearly uncorrelated variables called principal components.
 
-In other words, PCA is a way of reducing the dimensionality of a dataset while preserving as much of the information as possible. This can be useful for visualization, as it can make it easier to see patterns in high-dimensional data.
+In other words, PCA is a way of reducing the dimensionality of a dataset while preserving as much of the information as possible. This can be useful for visualization, as it can make it easier to see patterns in high-dimensional data. PCA can be used to reduce the dimensionality of a dataset by selecting a subset of the principal components. For example, if a dataset has 100 features, we could use PCA to reduce the dimensionality to 10 or 20 features.
 
-PCA works by finding the directions in the data that have the most variance. These directions are called principal components. The first principal component is the direction with the most variance, the second principal component is the direction with the second most variance, and so on.
+PCA works by finding the directions in the data that have the most variance. These directions are called principal components. The first principal component is the direction with the most variance, the second principal component is the direction with the second most variance, and so on. 
+
 
 The principal components are then ranked in order of decreasing variance. The first principal component will contain the most information about the data, the second principal component will contain the second most information, and so on.
+To compute PCA, we start by standardizing the dataset, ensuring that each feature has a mean of zero and a standard deviation of one. This step is crucial for ensuring that all features contribute equally to the analysis. Next, we calculate the covariance matrix of the data, which helps us understand how the features vary together. The principal components are derived from the eigenvectors of this covariance matrix, with the corresponding eigenvalues indicating the amount of variance captured by each component.
 
-PCA can be used to reduce the dimensionality of a dataset by selecting a subset of the principal components. For example, if a dataset has 100 features, we could use PCA to reduce the dimensionality to 10 or 20 features.
+Mathematically, if _X_ is our data matrix, the covariance matrix _C_ is computed as:
+
+![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse.png)
+
+where _n_ is the number of observations. The eigenvectors of _C_ are the principal components, and the eigenvalues indicate the variance captured by each component.
+
+PCA is particularly useful in applications like web searching, where datasets can be vast and complex. For example, consider a search engine that processes thousands of features from web pages, such as keywords, metadata, and user interactions. By applying PCA, the search engine can reduce the dimensionality of this data, focusing on the most informative features. This simplification can enhance the efficiency of search algorithms, making it easier to identify relevant pages and improve search results.
+
+In visualization, PCA enables us to project high-dimensional data onto a lower-dimensional space, often two or three dimensions, which can be plotted and visually inspected. This projection helps in identifying clusters, trends, and outliers, providing insights that are crucial for data-driven decision-making.
 
 The number of principal components to select depends on the specific application. In general, we want to select enough principal components to capture as much of the information in the data as possible, while still keeping the number of dimensions manageable.
 
