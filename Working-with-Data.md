@@ -116,7 +116,7 @@ To compute PCA, we start by standardizing the dataset, ensuring that each featur
 
 Mathematically, if _X_ is our data matrix, the covariance matrix _C_ is computed as:
 
-![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse.png)
+![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/pca-eq.png)
 
 where _n_ is the number of observations. The eigenvectors of _C_ are the principal components, and the eigenvalues indicate the variance captured by each component.
 
