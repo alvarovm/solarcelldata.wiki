@@ -1,33 +1,39 @@
 
 ## Pandas cookbook
-### Applying a functions data 
-We can apply functions to a single row in a `Dataframe` with the method `.apply()`, see the following example:
+
+This code snippet demonstrates how to import the pandas and numpy libraries in Python to manipulate and analyze data. It begins by importing these libraries for data manipulation and numerical operations, which are essential tools for data science and numerical computation:
 
 ```python
-# Importing the pandas and numpy libraries for data manipulation and numerical operations
-
 import pandas as pd
 import numpy as np
- 
-# Creating and initializing a nested list with numerical values
+```
+
+Creating and initializing a nested list with numerical values.
+
+```python
 values_list = [[15, 2.5, 100], [20, 4.5, 50], [25, 5.2, 80],
                [45, 5.8, 48], [40, 6.3, 70], [41, 6.4, 90],
                [51, 2.3, 111]]
- 
-# Creating a pandas DataFrame from the nested list
+```
 
+```python
+# Creating a pandas DataFrame from the nested list
 df = pd.DataFrame(values_list, columns=['Field_1', 'Field_2', 'Field_3'],
                   index=['a', 'b', 'c', 'd', 'e', 'f', 'g'])
- 
- 
-# Applying the numpy.square() function to square the values in 'Field_2'
-# This operation is applied to all rows, not just the row with index 'd'
+```
+Printing the DataFrame to display the results
 
-df['Field_4']=df['Field_2'].apply( np.square)
- 
- 
-# Printing the DataFrame to display the results
+```python
 df
+```
+
+### Applying a functions data 
+
+Applying the `np.square()` function to square the values in 'Field_2' in a `Dataframe` with the method `.apply()`.
+This operation is applied to all rows, not just the row with index 'd'.
+
+```python
+df['Field_4']=df['Field_2'].apply( np.square)
 ```
 
 ## Filtering values
@@ -142,8 +148,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# PCA Model
-from sklearn.decomposition import PCA
+
 
 # Get dataset
 iris = datasets.load_iris()
@@ -159,10 +164,15 @@ df.head()
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse0.png)
 
+## Computing PCA Model
+
 ```python
-# initialize the model
+# Importing PCA method
+from sklearn.decomposition import PCA
+# Fitting
 X_reduced= PCA(n_components=2).fit_transform(X)
 df = pd.DataFrame(X_reduced)
+# Printing results
 df.columns = ['x', 'y']
 df.head()
 ```
@@ -177,9 +187,32 @@ sns.scatterplot(x='x', y='y', data=df,hue=iris.target,palette="Set1")
 
 
 ## Cluster Analysis T-SNE
-t-SNE (t-distributed stochastic neighbor embedding) is a non-linear dimensionality reduction algorithm that is commonly used to visualize high-dimensional data in a two or three-dimensional space. t-SNE works by finding a low-dimensional representation of the data that preserves the local structure of the data in the high-dimensional space. This means that similar data points in the high-dimensional space will be close together in the low-dimensional space, and dissimilar data points will be far apart.
+t-SNE (t-distributed stochastic neighbor embedding) is a powerful non-linear dimensionality reduction algorithm that is widely used for visualizing high-dimensional data in a two or three-dimensional space. The primary goal of t-SNE is to convert similarities between data points in high-dimensional space into joint probabilities and then minimize the divergence between these joint probabilities in the high-dimensional and low-dimensional spaces. This process helps in preserving the local structure of the data, meaning that similar data points in the high-dimensional space will remain close together in the low-dimensional space, while dissimilar points will be positioned further apart.
 
-t-SNE is a powerful tool for visualizing high-dimensional data, but it can be computationally expensive. It is also important to note that t-SNE is a non-deterministic algorithm, which means that the results of the algorithm may vary slightly each time it is run.
+For data visualization, t-SNE provides an effective way to explore and present high-dimensional data in a format that is accessible and interpretable. By transforming complex datasets into two or three dimensions, it enables researchers and analysts to gain insights that might be difficult to discern in the original high-dimensional space.
+
+### Basic Computation of t-SNE
+
+The t-SNE algorithm involves several key steps:
+1. Compute Pairwise Similarities: In the high-dimensional space, the similarity between two data points is computed using a Gaussian distribution. The similarity _pij_​ between points _xi_​ and _xj_​ is given by:
+
+![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/tsne1e.png)
+
+where _σi​_ is the bandwidth of the Gaussian centered at _xi_​.
+
+2. Symmetrize the Joint Probabilities: The joint probability _pij_​ is symmetrized as:
+
+![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/tsne2e.png)
+
+3. Map to Low-Dimensional Space: In the low-dimensional space, the similarity _qij_ between points _yi_​ and _yj_​ is modeled using a Student's t-distribution with one degree of freedom (a Cauchy distribution):
+
+![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/tsne3e.png)
+
+4. Minimize the Kullback-Leibler Divergence: The positions of the points in the low-dimensional space are optimized by minimizing the Kullback-Leibler divergence between the joint probabilities _pij​_ and _qij_​:
+
+![](https://raw.githubusercontent.com/alvarovm/solarcelldata/refs/heads/main/figures/tsne4e.png)
+
+This optimization is typically performed using gradient descent.
 
 The data from Pandas `Dataframe` could  
 
