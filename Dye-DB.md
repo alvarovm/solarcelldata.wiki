@@ -24,30 +24,29 @@ The DyeDB data set that we will use in this project is augmented with supplement
 
 List of columns:
 
-* 'inchikey' ,  InChIKey is a 27-character alphanumeric string that is used to uniquely identify a chemical compound. 
-* 'smi_pre', SMILES representation of molecules as were originally retrieved from the literature.
-* 'smi_post', Trimmed SMILES preserving the active center of the molecules found in the literature.
-* 'lambda_sTDA (nm)', Wavelength of the first peak in the spectra estimated with the ultrafast method sTDA, in nanometer units.
-* 'f1_sTDA', Oscillator strength of the first peak computed with the method sTDA.
-* 'lumo_dft', Energy of the lowest unoccupied molecular orbital computed with the density functional method LC-B3LYP/6-31G**
-* 'homo_dft', Energy of the highest occupied molecular orbital computed with the density functional method LC-B3LYP/6-31G**
-* 'dmom_dft (D)', Dipole moment computed with the density functional method LC-B3LYP/6-31G**
-* 'lambda_z (nm)', Wavelength of the first peak in the spectra estimated the semi empirical quantum chemistry method ZINDO, in nanometer units.
-* 'f1_z', Oscillator strength of the first peak computed with the ZINDO method.
-* 'lumo_z', Energy of the lowest unoccupied molecular orbital computed with the ZINDO method.
-* 'homo_z', Energy of the highest occupied molecular orbital computed with the ZINDO method.
-* 'dmom_z (D)', Dipole moment computed with the ZINDO method.
-* 'lumo_mopac', Energy of the lowest unoccupied molecular orbital computed with the semi empirical quantum chemistry method PM6.
-* 'homo_mopac', Energy of the highest occupied molecular orbital computed with the semi empirical quantum chemistry method PM6.
-* 'dmom_mopac (D)', Dipole moment computed with the PM6 method.
-* 'lambda_tddft (nm)', Wavelength of the first peak in the spectra estimated the method LC-B3LYP/6-31G**,  in nanometer units.
-* 'f1_tddft', Oscillator strength of the first peak from the method LC-B3LYP/6-31G**.
-* 'lambda_exp_max (nm)', Wavelength of the most intense peak in the experimental spectra found reported in literature, in nanometer units. 
-* 'epsilon_exp_max ', Extinction coefficient of the most intense peak in the experimental spectra found reported in literature.
-* 'lambda_exp_min (nm)', Wavelength of the first peak in the experimental spectra found reported in literature, in nanometer units.
-* 'epsilon_exp_min ', Extinction coefficient of the first peak in the experimental spectra found reported in literature.
-* 'solvent', Solvent used to obtain the spectra reported in the literature.
-
+* **inchikey** ,  InChIKey is a 27-character alphanumeric string that is used to uniquely identify a chemical compound. 
+* **smi_pre**, SMILES representation of molecules as were originally retrieved from the literature.
+* **smi_post**, Trimmed SMILES preserving the active center of the molecules found in the literature.
+* **lambda_sTDA (nm)**, Wavelength of the first peak in the spectra estimated with the ultrafast method sTDA, in nanometer units.
+* **f1_sTDA**, Oscillator strength of the first peak computed with the method sTDA.
+* **lumo_dft**, Energy of the lowest unoccupied molecular orbital computed with the density functional method LC-B3LYP/6-31G**
+* **homo_dft**, Energy of the highest occupied molecular orbital computed with the density functional method LC-B3LYP/6-31G**
+* **dmom_dft (D)**, Dipole moment computed with the density functional method LC-B3LYP/6-31G**
+* **lambda_z (nm)**, Wavelength of the first peak in the spectra estimated the semi empirical quantum chemistry method ZINDO, in nanometer units.
+* **f1_z**, Oscillator strength of the first peak computed with the ZINDO method.
+* **lumo_z**, Energy of the lowest unoccupied molecular orbital computed with the ZINDO method.
+* **homo_z**, Energy of the highest occupied molecular orbital computed with the ZINDO method.
+* **dmom_z (D)**, Dipole moment computed with the ZINDO method.
+* **lumo_mopac**, Energy of the lowest unoccupied molecular orbital computed with the semi empirical quantum chemistry method PM6.
+* **homo_mopac**, Energy of the highest occupied molecular orbital computed with the semi empirical quantum chemistry method PM6.
+* **dmom_mopac (D)**, Dipole moment computed with the PM6 method.
+* **lambda_tddft (nm)**, Wavelength of the first peak in the spectra estimated the method LC-B3LYP/6-31G**,  in nanometer units.
+* **f1_tddft**, Oscillator strength of the first peak from the method LC-B3LYP/6-31G**.
+* **lambda_exp_max (nm)**, Wavelength of the most intense peak in the experimental spectra found reported in literature, in nanometer units. 
+* **epsilon_exp_max**, Extinction coefficient of the most intense peak in the experimental spectra found reported in literature.
+* **lambda_exp_min (nm)**, Wavelength of the first peak in the experimental spectra found reported in literature, in nanometer units.
+* **epsilon_exp_min**, Extinction coefficient of the first peak in the experimental spectra found reported in literature.
+* **solvent**, Solvent used to obtain the spectra reported in the literature.
 Notice that some values are missing, therefore we load this table using `filna()` and replacing the empty spaces with zero.
 
 ## Reference
