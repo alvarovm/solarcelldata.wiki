@@ -512,3 +512,45 @@ Descriptors.MolWt(mol)
 ```
 
 `257.11999999999995`
+
+# Getting help from Large Language Models (LLM)
+
+LLM are becoming a very helpful tool for coding. Indeed, it estimated that a large portion of commercial codes are AI generated. 30% of Microsoft is presumable AI generated.
+
+You can get help from LLM using the proper prompting. For example with free [duck.ai](https://www.duck.ai/):
+Try
+```
+You are a helpful computer science assistant and expert in python. Provide a python class to compute Fibonacci and returns a numpy array for the first 10 Fibonacci numbers.
+```
+Notice that in this example we define a role ("You are a helpful computer science assistant and expert in python"). And our request is very specific of the language, algorithm and libraries used.
+
+The response will be:
+
+```python
+import numpy as np
+
+class Fibonacci:
+    def __init__(self, n):
+        self.n = n
+        self.fib_sequence = self.compute_fibonacci()
+
+    def compute_fibonacci(self):
+        fib = [0, 1]
+        for i in range(2, self.n):
+            next_fib = fib[i - 1] + fib[i - 2]
+            fib.append(next_fib)
+        return np.array(fib)
+
+    def get_fibonacci_array(self):
+        return self.fib_sequence
+
+# Create an instance of the Fibonacci class for the first 10 Fibonacci numbers
+fibonacci_instance = Fibonacci(10)
+fibonacci_array = fibonacci_instance.get_fibonacci_array()
+
+print(fibonacci_array)
+```
+
+Be aware that the code could be incorrect, and in some cases could be harmful.
+
+
