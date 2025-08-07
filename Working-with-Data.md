@@ -520,7 +520,9 @@ LLM are becoming a very helpful tool for coding. Indeed, it estimated that a lar
 You can get help from LLM using the proper prompting. For example with free [duck.ai](https://www.duck.ai/):
 Try
 ```
-You are a helpful computer science assistant and expert in python. Provide a python class to compute Fibonacci and returns a numpy array for the first 10 Fibonacci numbers.
+You are a helpful computer science assistant and expert in python. 
+Provide a python class to compute Fibonacci numbers and returns 
+a numpy array for the first 10 Fibonacci numbers.
 ```
 Notice that in this example we define a role ("You are a helpful computer science assistant and expert in python"). And our request is very specific of the language, algorithm and libraries used.
 
