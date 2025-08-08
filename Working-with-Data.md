@@ -561,6 +561,6 @@ fibonacci_array = fibonacci_instance.get_fibonacci_array()
 print(fibonacci_array)
 ```
 
-Be aware that the code could be incorrect, and in some cases could be harmful. Also remember that most of the *free* services could record your data, be careful with including personal, proprietary, or export controlled data in your prompts. You can learn more about prompting [here](https://www.youtube.com/watch?v=ysPbXH0LpIE).
+Be aware that the code could be incorrect, and in some cases could be harmful. Also remember that most of the *free* services could record your data, be careful with including personal, proprietary, or export controlled data in your prompts. You can learn more about prompting in [this video](https://www.youtube.com/watch?v=ysPbXH0LpIE) from Antropic AI.
 
 
