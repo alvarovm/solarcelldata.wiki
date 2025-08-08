@@ -139,7 +139,7 @@ In visualization, PCA enables us to project high-dimensional data onto a lower-d
 
 The number of principal components to select depends on the specific application. In general, we want to select enough principal components to capture as much of the information in the data as possible, while still keeping the number of dimensions manageable.
 
-In the following example, we will operate with the `IRIS` dataset, which is dataset of flowers. This dataset is included win the `sci-kit learn` package.
+In the following example, we will operate with the `Iris` dataset, which is dataset of flowers. This dataset is included win the `sci-kit learn` package.
 
 ```python
 # import packages
