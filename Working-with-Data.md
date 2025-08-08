@@ -1,14 +1,16 @@
 
 ## Pandas cookbook
 
-This code snippet demonstrates how to import the pandas and numpy libraries in Python to manipulate and analyze data. It begins by importing these libraries for data manipulation and numerical operations, which are essential tools for data science and numerical computation:
+`Pandas` python module is a very powerful package to manipulate large amounts of data in a spreadsheet-like format. In this project, we will load out data and store as a `DataFrame` object, which is how `pandas` allocate data in the memory.
+
+This code snippet demonstrates how to import the `pandas` and `numpy` libraries in Python to manipulate and analyze data. It begins by importing these libraries for data manipulation and numerical operations, which are essential tools for data science and numerical computation:
 
 ```python
 import pandas as pd
 import numpy as np
 ```
 
-Creating and initializing a nested list with numerical values.
+Let's create and initialize a nested list with numerical values, this can be seen as a matrix.
 
 ```python
 values_list = [[15, 2.5, 100], [20, 4.5, 50], [25, 5.2, 80],
@@ -16,27 +18,29 @@ values_list = [[15, 2.5, 100], [20, 4.5, 50], [25, 5.2, 80],
                [51, 2.3, 111]]
 ```
 
+Now, this matrix will be transferred as `DataFrame`.
+
 ```python
 # Creating a pandas DataFrame from the nested list
 df = pd.DataFrame(values_list, columns=['Field_1', 'Field_2', 'Field_3'],
                   index=['a', 'b', 'c', 'd', 'e', 'f', 'g'])
 ```
-Printing the DataFrame to display the results
+One can printout the the `DataFrame` and visualize as a spreadsheet.
 
 ```python
 df
 ```
 
-### Applying a functions data 
+### Applying a function to a column in a `DataFrame` 
 
-Applying the `np.square()` function to square the values in 'Field_2' in a `Dataframe` with the method `.apply()`.
-This operation is applied to all rows, not just the row with index 'd'.
+Applying the `np.square()` function to square the values in all the rows with column'Field_2' in a `Dataframe` with the method `.apply()`, similar to the concept of lambda function in modern object oriented programming.
 
 ```python
 df['Field_4']=df['Field_2'].apply( np.square)
 ```
 
 ## Filtering values
+
 Using the previous example you can filter values with conditional expressions. For example, filtering all the rows with `Field_1` equals to `20.0`
 ```python
 df[df['Field_1' ] == 20.0]
@@ -46,6 +50,7 @@ Or the rows with `Field_2` smaller than `3.0`
 df[df['Field_2' ] < 3.0]
 ```
 
+## Random Sampling
 It is possible to take just a sample of the whole data set. In this example we take `1000` random rows
 ```python
 df =df.sample(n=1000)
@@ -70,7 +75,7 @@ sns.distplot(df['Field_1'].values[:])
 ```
 ![](https://github.com/alvarovm/solarcelldata/blob/ff4944f70dca30ebb26d23cded7955f980ecf8f6/figures/plot2.png)
 
-## Loading `Dataframes`
+## Loading data file into a `DataFrame`
 
 Pandas can import data a variety of formats, including  spreadsheets such as .XML and . CSV. For example, we could load a file into `Dataframe` as:
 
@@ -88,18 +93,18 @@ df.to_pickle('../data/mydata.pkl')
 
 ## Useful methods data description
 
-In cases when the amount of data is large Pandas has methods that could give you a glimpse of the content. The method `count()` prints out the number of elements.
+In cases when the amount of data is large Pandas has methods that could give you a glimpse of the content. The method `.count()` prints out the number of elements.
 
 ```python
 df.count()
 ```
-The method `describe()` gets a number of useful summaries for a dataset, including minimum, maximum, mean, deviation, etc.
+The method `.describe()` gets a number of useful summaries for a dataset, including minimum, maximum, mean, deviation, etc.
 
 ```python
 df.describe()
 ```
 
-The method `hist()` could give you a visual reference of the data, and how this is distributed.
+The method `.hist()` could give you a visual reference of the data, and how this is distributed.
 
 ```python
 import matplotlib.pyplot as plt
@@ -108,7 +113,7 @@ plt.show()
 ```
 
 
-# Machine Learning
+# Machine Learning - Basics
 
 ## Unsupervised learning - Principal Component Analysis
 
@@ -134,6 +139,7 @@ In visualization, PCA enables us to project high-dimensional data onto a lower-d
 
 The number of principal components to select depends on the specific application. In general, we want to select enough principal components to capture as much of the information in the data as possible, while still keeping the number of dimensions manageable.
 
+In the following example, we will operate with the `IRIS` dataset, which is dataset of flowers. This dataset is included win the `sci-kit learn` package.
 
 ```python
 # import packages
@@ -150,13 +156,13 @@ import seaborn as sns
 
 
 
-# Get dataset
+# Get IRIS dataset
 iris = datasets.load_iris()
 
-# load the data and target values
+# Load the data and target values
 X, y = iris.data, iris.target
 
-# create DataFrame with iris data
+# Create DataFrame with iris data
 df = pd.DataFrame(X, columns = iris.feature_names)
 df2 = df.copy()
 df3 = df.copy()
@@ -165,6 +171,8 @@ df.head()
 ![](https://github.com/alvarovm/solarcelldata/blob/511b48c84319019ce4149f9913e4755ebc96b4ca/figures/tnse0.png)
 
 ## Computing PCA Model
+
+This is an example to compute a PCA and visualize the 2 most important components in a 2D plot.
 
 ```python
 # Importing PCA method
@@ -216,7 +224,7 @@ This optimization is typically performed using gradient descent.
 
 ### How to use t-SNE with python
 
-The data from Pandas `Dataframe` could  
+Similarly to the PCA example we will create a t-SNE analysis with the `Iris` dataset.
 
 ```python
 # import packages
