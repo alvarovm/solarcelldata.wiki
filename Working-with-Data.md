@@ -525,8 +525,8 @@ Descriptors.MolWt(mol)
 
 LLM are becoming a very helpful tool for coding. Indeed, it estimated that a large portion of commercial codes are AI generated. 30% of Microsoft is presumable AI generated.
 
-You can get help from LLM using the proper prompting. For example with free [duck.ai](https://www.duck.ai/):
-Try
+You can get help from LLM using the proper prompting. The following example was tested with the free service [www.duck.ai](https://www.duck.ai/).
+Try:
 ```
 You are a helpful computer science assistant and expert in python. 
 Provide a python class to compute Fibonacci numbers and returns 
@@ -561,6 +561,6 @@ fibonacci_array = fibonacci_instance.get_fibonacci_array()
 print(fibonacci_array)
 ```
 
-Be aware that the code could be incorrect, and in some cases could be harmful.
+Be aware that the code could be incorrect, and in some cases could be harmful. Also remember that most of the *free* services could record your data, be careful with including personal, proprietary, or export controlled data in your prompts. You can learn more about prompting [here](https://www.youtube.com/watch?v=ysPbXH0LpIE).
 
 
