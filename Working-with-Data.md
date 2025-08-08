@@ -511,7 +511,7 @@ np.array(GetMorganFingerprintAsBitVect(mol, radius=6, nBits=2048))
 
 `array([0, 0, 0, ..., 0, 0, 1])`
 
-Visual representation of Morgan Fingerprint algorithm:
+Visual representation of the Morgan Fingerprint algorithm:
 ![Morgan FP](https://blog.dnanexus.com/hs-fs/hubfs/Imported_Blog_Media/Morgan-Algorithm-1024x653.png?width=512&height=323&name=Morgan-Algorithm-1024x653.png)
 
 ## Computing molecular descriptors
