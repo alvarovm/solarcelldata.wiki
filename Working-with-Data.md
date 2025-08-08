@@ -511,6 +511,9 @@ np.array(GetMorganFingerprintAsBitVect(mol, radius=6, nBits=2048))
 
 `array([0, 0, 0, ..., 0, 0, 1])`
 
+Visual representation of Morgan Fingerprint algorithm:
+![Morgan FP](https://blog.dnanexus.com/hs-fs/hubfs/Imported_Blog_Media/Morgan-Algorithm-1024x653.png?width=512&height=323&name=Morgan-Algorithm-1024x653.png)
+
 ## Computing molecular descriptors
 A molecular descriptor in cheminformatics is a numerical value that summarizes a particular property of a molecule. Many times descriptors are not unique, therefore, for machine learning is preferable to use a set of descriptors. For an overview of the descriptor implemented in RDkit visit [this blog](https://greglandrum.github.io/rdkit-blog/posts/2022-12-23-descriptor-tutorial.html).
 ```python
