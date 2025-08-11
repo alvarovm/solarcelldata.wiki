@@ -11,7 +11,7 @@ To install / setup your environment to run the code for this project we need to
 ### In NERSC computers
 1. Clone the [Githhub repo](https://github.com/alvarovm/solarcelldata)
 ```
-git clone /global/cfs/cdirs/m4388/Project3-ANL3/solarcelldata
+git clone /global/cfs/cdirs/m4388/Project7/solarcelldata
 cd ./solarcelldata
 ```
 2. Create a virtual environment with [conda](anaconda.com)
@@ -25,7 +25,7 @@ conda activate /global/common/software/m4388/solarcelldata/
 #### Outside NERSC
 1. Clone the [Githhub repo](https://github.com/alvarovm/solarcelldata)
 ```
-git clone git@github.com:alvarovm/solarcelldata.git
+git clone https://github.com/alvarovm/solarcelldata.git
 cd ./solarcelldata
 ```
 2. Create a virtual environment with [conda](anaconda.com)
@@ -42,11 +42,11 @@ The documentation for using Jupyter at NERSC could found here [https://docs.ners
 
 Here is a link to NERSC's JupyterHub service: [https://jupyter.nersc.gov/hub/home](https://jupyter.nersc.gov/hub/home)
 
-During the IntroToHPC2032 bootcamp we have scheduled reservations for all the attendees during the following hours:
-* Mon. 20 GPU nodes, 4 - 5 pm, reservation name: intro_hpc_aug7
-* Tue, 40 GPU nodes, 10:30 am - 5 pm,  reservation name: intro_hpc_aug8
-* Wed, 40 GPU nodes, 1:30 pm - 5 pm,  reservation name: intro_hpc_aug9
-* Thur, 40 GPU nodes, 1 pm - 8 pm,  reservation name: intro_hpc_aug10
+During the IntroToHPC2025 bootcamp we have scheduled reservations for all the attendees during the following hours:
+* Mon. 20 GPU nodes, 2:30 pm - 5:30 pm, reservation name: intro_hpc_day1
+* Tue, 40 GPU nodes, 3:00 pm - 5:30 pm,  reservation name: intro_hpc_day2_pm
+* Wed, 40 GPU nodes, 9:00 am - 5:30 pm,  reservation name: intro_hpc_day2_pm
+* Thur, 40 GPU nodes, 12:00 pm - 8:30 pm,  reservation name: intro_hpc_day4 
 
 Each GPU node has 64 CPU cores (with 2 hyperthreads per physical core, so Slurm sees it as having 128 logical cores, or Slurm says it has 128 CPUs,) and 4 GPUs. The GPU nodes are shareable. 
 
@@ -62,7 +62,7 @@ For this project each student can request 1/4 of a GPU node, having access to 32
 
 Once you opened a jupyter server, then you can open a terminal to modify your files, or browse your files (left menu) and open jupyter notebooks  (files ending with the extension .ipynb).
 
-We have prepared a specific kernel for the materials of this project. The kernel selections is found in the upper right corner of the notebook, and it will look like (select hpc-bootcamp-solarcelldata):
+We have prepared a specific kernel for the materials of this project. The kernel selections is found in the upper right corner of the notebook, and it will look like (select **solarcelldata**):
 
 ![](https://github.com/alvarovm/solarcelldata/blob/cf6a2df7c123875713066bdbe391c6dc58a9ee4b/figures/kernel.png)
 
