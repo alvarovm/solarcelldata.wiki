@@ -34,7 +34,7 @@ conda create -f environment.yml
 conda activate solarcelldata
 ```
 
-## Working with Jupyter server at NERSC
+## Working with Jupyter server at NERSC, August 2025
 
 For this project we will use [Jupyter notebooks](https://jupyter.readthedocs.io/en/latest/).
  
