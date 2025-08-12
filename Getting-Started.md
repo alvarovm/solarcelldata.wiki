@@ -13,7 +13,7 @@ To install / setup your environment to run the code for this project we need to
 
 In Jypyter-lab, open a  new Terminal and run:
 ```
-git config --global --add safe.directory /global/cfs/cdirs/m4388/Project7/solarcelldata
+git config --global --add safe.directory /global/cfs/cdirs/m4388/Project7/solarcelldata/.git
 git clone /global/cfs/cdirs/m4388/Project7/solarcelldata
 cd ./solarcelldata
 ```
