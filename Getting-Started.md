@@ -10,10 +10,15 @@ To install / setup your environment to run the code for this project we need to
 ### Clone the repo
 ### In NERSC computers
 1. Clone the [Githhub repo](https://github.com/alvarovm/solarcelldata)
+
+In Jypyter-lab, open a  new Terminal and run:
 ```
+git config --global --add safe.directory /global/cfs/cdirs/m4388/Project7/solarcelldata
 git clone /global/cfs/cdirs/m4388/Project7/solarcelldata
 cd ./solarcelldata
 ```
+
+
 2. Create a virtual environment with [conda](anaconda.com)
 ```
 module add python
